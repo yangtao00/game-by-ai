@@ -1,0 +1,112 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### 组件开发规范
+
+#### 基本原则
+
+1. 组件命名
+   - 使用PascalCase命名组件
+   - 文件名使用kebab-case，和组件模
+   - 组件目录使用kebab-case
+
+2. 组件结构
+   ```tsx
+   import { FC } from 'react';
+   import styles from './index.module.scss';
+   
+   interface Props {
+     // props定义
+   }
+   
+   const ComponentName: FC<Props> = (props) => {
+     // 组件实现
+     return (
+       <div className={styles.container}>
+         {/* 组件内容 */}
+       </div>
+     );
+   };
+   
+   export default ComponentName;
+   ```
+
+3. Props规范
+   - 必须使用TypeScript定义Props接口
+   - 必须为所有必需的props提供注释
+   - 可选props使用`?`标记
+
+4. 样式规范
+   - 使用CSS Modules
+   - 样式文件命名为`index.module.scss`
+   - 使用BEM命名规范
+   - 可以使用tailwindcss工具类
+
+5. 状态管理
+   - 组件内部状态使用`useState`
+   - 跨组件状态使用`zustand`
+   - 避免prop drilling，超过3层考虑使用状态管理
+
+6. 性能优化
+   - 合理使用`useMemo`和`useCallback`
+   - 大列表考虑使用虚拟滚动
+   - 图片使用`<ImageBox>`组件
+
+7. 错误处理
+   - 使用try-catch处理异步操作
+   - 为用户操作提供适当的错误反馈
+   - 使用Ant Design的message组件显示提示
+
+8. 组件文档
+   - 为复杂组件添加使用示例
+   - 说明组件的props和事件
+   - 说明组件的使用场景
+
+### 最佳实践
+
+```tsx
+import { FC, useCallback, useState } from 'react';
+import { message } from 'antd';
+import styles from './index.module.scss';
+
+interface Props {
+  /** 标题文本 */
+  title: string;
+  /** 点击回调 */
+  onClick?: () => void;
+}
+
+const ExampleComponent: FC<Props> = ({ title, onClick }) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleClick = useCallback(async () => {
+    if (loading) return;
+    
+    try {
+      setLoading(true);
+      await onClick?.();
+      message.success('操作成功');
+    } catch (error) {
+      message.error('操作失败');
+    } finally {
+      setLoading(false);
+    }
+  }, [loading, onClick]);
+
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>{title}</h1>
+      <button 
+        className={styles.button}
+        onClick={handleClick}
+        disabled={loading}
+      >
+        点击
+      </button>
+    </div>
+  );
+};
+
+export default ExampleComponent;

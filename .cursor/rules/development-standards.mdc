@@ -1,0 +1,53 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+### 注意事项
+
+- 禁止使用var，只用es6的语法
+- 使用pnpm作为包管理器
+
+### 命名规范
+
+- 文件名采用kebab-case名法，例如：`form-create`, `table`
+- 组件内事件名使用`handle`为前缀，例如：`handleCopy`
+- 组件传入的事件名使用`on`为前缀，例如：`<SvgIcon name="del" onClick={onClick}>`
+- 接口定义名使用`api`为前缀，例如：`apiGetPromptList`
+
+### 示例参考
+
+- 接口定义示例
+
+  ```ts
+  import requestClient from '@/utils/request-client';
+
+  const baseUrl = process.env.NEXT_PUBLIC_AKC_AGENT_URL;
+
+  export type PromptQueryParams = {
+    page: number;
+    page_size: number;
+    search_keyword: string;
+  };
+  export type PromptItem = {
+    unique_id: string;
+    create_time: number;
+  };
+
+  export const apiGetPromptList = (params: PromptQueryParams) => {
+    return requestClient<{
+      list: PromptItem[];
+      count: number;
+      page: number;
+    }>('/prompt/page', {
+      baseUrl: baseUrl,
+      method: 'POST',
+      data: params,
+    });
+  };
+  ```
+
+- 样式示例参考
+  - 文字超出隐藏，边框，动画等预置样式参考`src/styles/preset.scss`
+  - tailwindcss自定义样式，参考`src/styles/global.scss`

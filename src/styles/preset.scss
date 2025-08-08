@@ -1,0 +1,165 @@
+@mixin ellipsis($line: 2) {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: $line;
+  /* autoprefixer: ignore next */
+  -webkit-box-orient: vertical;
+  word-break: break-all;
+}
+
+.ellipsis {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  word-break: break-all;
+}
+
+.ellipsis--l2 {
+  @include ellipsis(2);
+}
+
+.ellipsis--l3 {
+  @include ellipsis(3);
+}
+
+.ellipsis--l4 {
+  @include ellipsis(4);
+}
+
+.ellipsis--l5 {
+  @include ellipsis(5);
+}
+
+.safe-area-top {
+  padding-top: constant(safe-area-inset-top) !important;
+  padding-top: env(safe-area-inset-top) !important;
+}
+
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom) !important;
+  padding-bottom: env(safe-area-inset-bottom) !important;
+}
+
+.skeleton--animate {
+  animation: skeleton-blink 1.2s ease infinite;
+}
+
+.skeleton--bg {
+  background-color: #f1f2f5;
+}
+
+@keyframes skeleton-blink {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+// 创建border颜色变量
+$border-color-base: rgba(34, 34, 34, 0.08);
+$border-color-light: rgba(34, 34, 34, 0.04);
+$border-color-strong: rgba(34, 34, 34, 0.16);
+
+// 创建border基础mixin
+@mixin border-base($direction: '') {
+  @if $direction == '' {
+    border-color: $border-color-base;
+    border-style: solid;
+    border-width: 1px;
+  } @else {
+    border-#{$direction}-color: $border-color-base;
+    border-#{$direction}-width: 1px;
+    border-#{$direction}-style: solid;
+  }
+
+  &-light {
+    border-#{if($direction == '', '', $direction + '-')}color: $border-color-light;
+    @if $direction == '' {
+      border-style: solid;
+      border-width: 1px;
+    }
+  }
+
+  &-strong {
+    border-#{if($direction == '', '', $direction + '-')}color: $border-color-strong;
+    @if $direction == '' {
+      border-style: solid;
+      border-width: 1px;
+    }
+  }
+}
+
+.border {
+  &--surround {
+    @include border-base;
+  }
+
+  &--top {
+    @include border-base('top');
+  }
+
+  &--bottom {
+    @include border-base('bottom');
+  }
+
+  &--left {
+    @include border-base('left');
+  }
+
+  &--right {
+    @include border-base('right');
+  }
+
+  &--hover {
+    &:hover {
+      border-color: #4096ff;
+    }
+  }
+
+  &--focus {
+    &:focus {
+      border-color: #4096ff;
+      box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+    }
+  }
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.rotating {
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.required {
+  &::before {
+    display: inline-block;
+    margin-inline-end: 4px;
+    color: #ff4d4f;
+    font-size: 14px;
+    font-family: SimSun, sans-serif;
+    line-height: 1;
+    content: '*';
+  }
+}

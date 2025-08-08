@@ -1,0 +1,112 @@
+@layer theme, base, antd, components, utilities;
+
+@import 'tailwindcss';
+
+@theme {
+  /* 黑色 */
+  --color-black-1: #222;
+  --color-black-2: rgba(0, 0, 0, 0.04);
+  --color-black-3: rgba(0, 0, 0, 0.4);
+  --color-black-4: rgba(0, 0, 0, 0.8);
+  --color-black-5: rgba(34, 34, 34, 0.08);
+  --color-black-6: rgba(34, 34, 34, 0.16);
+
+  /* 白色 */
+  --color-white-1: #fff;
+  --color-white-2: #f1f2f5;
+  --color-white-3: #fafafa;
+
+  /* 灰色 */
+  --color-gray-1: #666;
+  --color-gray-2: #a5a5a5;
+  --color-gray-3: #b7b7b7;
+  --color-gray-4: #ccc;
+  --color-gray-5: #e6e8ee;
+
+  /* 蓝色 */
+  --color-blue-1: #1677ff;
+  --color-blue-2: #69b1ff;
+  --color-blue-3: #91caff;
+  --color-blue-4: #0958d9;
+  --color-blue-5: rgba(9, 88, 217, 0.4);
+  --color-blue-6: rgba(9, 88, 217, 0.2);
+  --color-blue-7: rgba(9, 88, 217, 0.1);
+  --color-blue-8: #e6f4ff;
+
+  /* 绿色 */
+  --color-green-1: #52c41a;
+  --color-green-2: #95de64;
+  --color-green-3: #b7eb8f;
+  --color-green-4: #f6ffed;
+
+  /* 橙色 */
+  --color-orange-1: #faad14;
+  --color-orange-2: #ffd666;
+  --color-orange-3: #ffe58f;
+  --color-orange-4: #fffbe6;
+  --color-orange-5: #ff883e;
+
+  /* 红色 */
+  --color-red-1: #ff4d4f;
+  --color-red-2: #ff7875;
+  --color-red-3: #ffa39e;
+  --color-red-4: #fff1f0;
+
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  --spacing-sm: 4px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  --shadow-light: 0px 4px 10px 0px rgba(0, 0, 0, 0.1);
+  --shadow-strong: 0px 8px 20px 0px rgba(0, 0, 0, 0.1);
+
+  --animate-bounce-x: bounceX 0.5s ease-in-out;
+
+  @keyframes bounceX {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-5px);
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button {
+    font: initial;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
